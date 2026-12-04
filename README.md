@@ -14,7 +14,8 @@ pdx246 (tested with the builds of 2026-11-02 and 2026-09-24). Download the image
 [INSTALL.md](INSTALL.md) describes, or from Chrome, Edge or Brave with the
 [web installer](https://sailfishos-sony-pdx246.github.io/web-installer/), or build it yourself ([BUILD.md](BUILD.md)).
 Android apps run with Waydroid, which is part of the image: the Waydroid app sets Android up at
-its first start, and Settings can remove it again ([INSTALL.md](INSTALL.md), section 8).
+its first start, without or with Google apps, and Settings can remove it again
+([INSTALL.md](INSTALL.md), section 8).
 
 ## What works
 
@@ -34,7 +35,7 @@ Tested on the developer's phone (XQ-ES54):
   networks)
 - Android apps with Waydroid: graphics with the GPU, touch, network, audio and video; Android
   keeps running in the background, the Android apps you install start from the app grid, and
-  their notifications appear in Sailfish OS
+  their notifications appear in Sailfish OS; optionally with Google Play
 
 ## Known issues
 
@@ -44,8 +45,9 @@ Tested on the developer's phone (XQ-ES54):
 - Rarely, the phone's audio service fails during the start; the keypad for the security code then
   appears after about 40 seconds instead of about 13.
 - Waydroid: notifications of Android apps' running services stay in Android (a ringing alarm or
-  timer, a music app's controls). The tested Android images have no Google services; apps that
-  depend on them may not work.
+  timer, a music app's controls). Without Google apps, apps that depend on Google's services
+  may not work; with them, Google sees Waydroid as an uncertified device (registered once in
+  Settings), and apps that check the device's integrity, like many banking apps, do not work.
 - The call screen does not group merged calls into a conference (no participant list); "End
   call" ends the whole conference. This comes from Sailfish OS's call handling, not from the
   port.

@@ -187,21 +187,34 @@ What to expect:
   app's running service stay in Android: a ringing Android alarm or timer is heard, but you stop
   it in Waydroid, and a music app's controls appear only there.
 - Android follows Sailfish OS's time zone and its 24-hour clock setting.
-- The Android images have no Google services: apps that depend on them may not work, and
-  notifications that come through Google's push service do not arrive.
+- Android comes without or with Google apps; you choose when you set it up. Without them,
+  apps that depend on Google's services may not work, and notifications that come through
+  Google's push service do not arrive. With them, Android has Google Play and Google's
+  services, but Google sees it as an uncertified device that has to be registered once (below),
+  and apps that check the device's integrity, like many banking apps, do not work.
 
-**Setting Android up:** open **Waydroid** from the app grid and tap **Set up Android**. Waydroid
+**Setting Android up:** open **Waydroid** from the app grid, choose under **Google apps**
+whether Android comes without them or with Google Play, and tap **Set up Android**. Waydroid
 then downloads the Android images the port is tested with, LineageOS 20's system of 2026-09-27
-and vendor of 2026-10-22 (about 950 MB, from Waydroid's mirror on SourceForge), checks their
-SHA-256 sums and unpacks them. This takes a few minutes and needs about 3 GB free in /home; use
-Wi-Fi. If the download server stops sending, Waydroid continues where it stopped after 30
-seconds. **Cancel** stops the setup, and **Try again** starts over. Android then starts in the
-window after about half a minute. Install Android apps inside Android, for example F-Droid from
-f-droid.org in Android's browser.
+and vendor of 2026-10-22 (about 950 MB, or 1.4 GB with Google apps, from Waydroid's mirror on
+SourceForge), checks their SHA-256 sums and unpacks them. This takes a few minutes and needs
+about 3 GB free in /home, or 4.5 GB with Google apps; use Wi-Fi. If the download server stops
+sending, Waydroid continues where it stopped after 30 seconds. **Cancel** stops the setup, and
+**Try again** starts over. Android then starts in the window after about half a minute. Install
+Android apps inside Android, for example F-Droid from f-droid.org in Android's browser, or from
+Google Play.
+
+**Google Play:** before you sign in, register the device once. Once Android with Google apps
+has started with a network connection, Settings, Apps, Waydroid shows the ID that Google's
+[registration page](https://www.google.com/android/uncertified) asks for: copy it, open the
+page, sign in there with your Google account and register the ID. Then stop Android on the
+Waydroid cover, open Waydroid again and sign in to Google Play. If Google Play still reports an
+uncertified device, wait a few minutes and restart Android once more.
 
 **Removing Android:** **Remove Android** in Settings, Apps, Waydroid stops Android and deletes
-it with its apps and their data, which frees its space (about 2 GB, plus the apps). Opening
-Waydroid then offers to set Android up again.
+it with its apps and their data, which frees its space (about 2 GB, or 3 GB with Google apps,
+plus the apps). Opening Waydroid then offers to set Android up again, also the way to change
+between Android without and with Google apps.
 
 Waydroid's service starts when Waydroid is opened, not at boot: a phone that never sets Android
 up runs no Android. Flashing a new image (section 4) erases Android with the rest of /home; set
