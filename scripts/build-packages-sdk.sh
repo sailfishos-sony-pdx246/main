@@ -59,13 +59,15 @@ config_in() {
 
 # Packaging repos with the source as the submodule upstream/: mb2 builds in place inside
 # upstream/ and skips %prep, so with "patch" the spec's patches are applied here, in spec
-# order. upstream/ is put back on the commit the packaging repo records before and after the
+# order. Patches inside %if blocks are skipped: their conditions are about other Sailfish OS
+# releases (gbinder-python's patch for Cython before 3), and this script does not evaluate
+# them. upstream/ is put back on the commit the packaging repo records before and after the
 # build (the build leaves its output there).
 # usage: upstream_mw step directory-in-hybris/mw spec [patch]
 upstream_mw() {
 	local step=$1 dir=hybris/mw/$2 spec=$3 patch=${4:-}
 	run $step-clean sh -c "[ -e $dir/upstream/.git ] || { echo '$dir/upstream is not checked out: git -C $dir submodule update --init'; exit 1; }; git -C $dir submodule update -q --force upstream && git -C $dir/upstream clean -fdxq"
-	[ -z "$patch" ] || run $step-patch sh -c "cd $dir && for p in \$(sed -n 's/^Patch[0-9]*:[[:space:]]*//p' $spec); do echo \"applying \$p\"; git -C upstream apply \"../rpm/\$p\" || exit 1; done"
+	[ -z "$patch" ] || run $step-patch sh -c "cd $dir && for p in \$(sed -n '/^%if/,/^%endif/d; s/^Patch[0-9]*:[[:space:]]*//p' $spec); do echo \"applying \$p\"; git -C upstream apply \"../rpm/\$p\" || exit 1; done"
 	run $step $BP -o -N --mw=$2 --spec=$spec
 	run $step-reset sh -c "git -C $dir submodule update -q --force upstream && git -C $dir/upstream clean -fdxq"
 }
@@ -122,9 +124,11 @@ for step in "$@"; do
 	# packaging of dnsmasq 2.93, the program only (Waydroid runs it on its container network).
 	# Not in hybris/mw/dnsmasq: build_packages.sh would build AOSP's external/dnsmasq instead.
 	dnsmasq) upstream_mw dnsmasq dnsmasq-pdx246 rpm/dnsmasq.spec ;;
-	# python3-gbinder: sailfishos-chum/gbinder-python with the port's spec fix, branch
-	# pdx246-1.3.1; its only patch is for Cython before 3, so none is applied.
-	gbinder-python) upstream_mw gbinder-python gbinder-python rpm/gbinder-python.spec ;;
+	# python3-gbinder: sailfishos-chum/gbinder-python with the port's fixes, branch
+	# pdx246-1.3.1: the spec parses in the Platform SDK, and Reader.read_byte_array (Android
+	# notifications with a picture crashed Waydroid's session). Chum's patch for Cython before 3
+	# is inside %if and not applied.
+	gbinder-python) upstream_mw gbinder-python gbinder-python rpm/gbinder-python.spec patch ;;
 	# waydroid-sensors: sailfishos-open/waydroid-sensors unchanged; its patch (cstdint) is
 	# needed with GCC 13.
 	waydroid-sensors) upstream_mw waydroid-sensors waydroid-sensors rpm/waydroid-sensors.spec patch ;;
