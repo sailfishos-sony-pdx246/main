@@ -156,7 +156,15 @@ for step in "$@"; do
 	imgboot) run imgboot $BP -o -N --mw=droid-hal-img-boot-pdx246 ;;
 	v) run v-config config_in
 	   run v $BP -v ;;                      # droid-hal-version-pdx246
-	i) run i $BP -i ;;                      # the image (mic, LVM)
+	i) # The image (mic, LVM). The kickstart names the port's package repository (droid-config's
+	   # ssu feature adaptation-community); build_packages.sh -i adds droid-local-repo under the
+	   # same repository name, and mic keeps only the first of the two. Drop the server's line,
+	   # so that the image takes the port's packages from droid-local-repo, as built.
+	   ks=$ANDROID_ROOT/hybris/droid-configs/installroot/usr/share/kickstarts/Jolla-@RELEASE@-$DEVICE-@ARCH@.ks
+	   sed -i "/^repo --name=adaptation-community-$DEVICE-@RELEASE@ --baseurl=https:/d" "$ks" &&
+		! grep -q "^repo --name=adaptation-community-$DEVICE-@RELEASE@ " "$ks" ||
+		{ echo "=== step i: cannot drop the server's repository from $ks"; exit 1; }
+	   run i $BP -i ;;
 	*) echo "unknown step $step"; exit 2 ;;
 	esac
 done

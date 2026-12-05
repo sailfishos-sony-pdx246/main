@@ -268,7 +268,10 @@ can be resumed with the remaining steps):
 
 The image is `$ANDROID_ROOT/SailfishOScommunity-release-5.2.0.22-pdx246/Sailfish_OS-5.2.0.22-pdx246-<version>.zip`,
 with the `.packages` list and the kickstart next to it. `mic` can fail while
-`build_packages.sh -i` still exits 0; the script checks the log for that.
+`build_packages.sh -i` still exits 0; the script checks the log for that. The kickstart names
+the port's package repository; `build_packages.sh -i` adds `droid-local-repo` under the same
+repository name, and `mic` uses only the first of the two, so the script removes the
+repository's line first: the image takes the port's packages from `droid-local-repo`, as built.
 
 The zip's flashing files come from `hybris/droid-configs`. `flash.sh` is the generic script of
 mer-hybris' droid-hal-configs (the submodule `droid-configs-device`, `sparse/boot/flash.sh`); the
