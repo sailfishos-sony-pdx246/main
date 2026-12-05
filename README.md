@@ -8,7 +8,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 A community port of Sailfish OS 5.2.0.22 to the Sony Xperia 10 VI (XQ-ES54, XQ-ES72), built
 with libhybris on top of the LineageOS 23.2 (Android 16) port for the same phone.
 
-**Status:** eighth release (2026-12-05): Sailfish OS 5.2.0.22 on any LineageOS 23.2 build for
+**Status:** ninth release (2026-12-06): Sailfish OS 5.2.0.22 on any LineageOS 23.2 build for
 pdx246 (tested with the builds of 2026-11-28, 2026-11-02 and 2026-09-24). Download the image from
 the [releases](https://github.com/sailfishos-sony-pdx246/main/releases/latest) and flash it as
 [INSTALL.md](INSTALL.md) describes, or from Chrome, Edge or Brave with the
