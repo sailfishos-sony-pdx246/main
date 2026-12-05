@@ -57,15 +57,23 @@ Flash the image with `flash.sh` onto a phone running the newest LineageOS 23.2 b
 INSTALL.md describes (a fresh install, not a phone updated package by package), and check:
 
 - the first start: language, encryption, security code, setup;
+- calls, SMS, Wi-Fi and the camera: the parts a kernel update breaks first;
+- Waydroid: Android set up from the Waydroid app (INSTALL.md section 8), an Android app with
+  network, and after a reboot no Waydroid until the app is opened;
+- what the release changed.
+
+Check the whole list below only when the release changes the drivers' side of the port: the
+kernel's configuration, the device tree, the adaptation packages (droid-hal, droid-config) or
+the vendor firmware of the LineageOS base. The release notes name the LineageOS build the
+release was tested on, not each part that was tested.
+
 - calls over VoLTE (ringback tone, DTMF, hold, conference), SMS both ways, mobile data;
 - Wi-Fi, the hotspot, Bluetooth audio and headset calls;
 - speaker, earpiece, wired headphones, and the sound and vibration of a real SMS;
 - the cameras (photos, videos with sound), video playback in Gallery and the browser;
 - GNSS outdoors, NFC, fingerprint unlock, the sensors (rotation, proximity, light);
 - USB modes (MTP, developer mode, charging only), charging and the charging limit;
-- standby overnight (current and time suspended) and a reboot;
-- Waydroid: Android set up from the Waydroid app (INSTALL.md section 8), an Android app with
-  network, and after a reboot no Waydroid until the app is opened.
+- standby overnight (current and time suspended).
 
 If `flash-config.sh` changed, also run the new zip through the
 [web installer](https://github.com/sailfishos-sony-pdx246/web-installer) against its simulated
