@@ -40,8 +40,8 @@ Everything else in Sailfish OS comes prebuilt from Jolla's repositories.
   The internal disk is the safe choice.
 - **Network:** the tree sync (about 90 GiB of git objects), the SDK downloads (about 1.3 GB) and
   each image build (about 1 GB of RPMs from Jolla's repositories).
-- **The phone:** unlocked bootloader, and the LineageOS 23.2 release this port is pinned to
-  installed first (the vendor partitions come from it); see `INSTALL.md`.
+- **The phone:** unlocked bootloader, and a LineageOS 23.2 build for pdx246 installed first (the
+  vendor partitions come from it); see `INSTALL.md`.
 
 **This repository** holds the scripts and manifests that the steps below use. Clone it and check
 out what you want to build: a release tag (see
@@ -218,10 +218,10 @@ each package's version from `git describe --tags`; the forks carry the upstream 
 | `hybris/mw/libncicore` | mer-hybris/libncicore | pdx246-1.2.0 (aa586b5) | NFC reader polling |
 | `hybris/mw/nfcd-binder-plugin` | mer-hybris/nfcd-binder-plugin | pdx246-1.2.1 (9be7676) | NFC core initialisation |
 | `hybris/mw/droid-bthelper` | sailfishos-sony-nagara droid-bthelper | pdx246-0.3.0 (34f77d1; needs tag `0.3.0`) | Bluetooth headset calls |
-| `hybris/mw/waydroid` | sailfishos-open/waydroid (upstream 1.6.3 as submodule `upstream`) | pdx246-1.6.3 (c9db72f; patches in `rpm/`) | Android apps |
-| `hybris/mw/waydroid-runner` | sailfishos-open/waydroid-runner | pdx246-0.3.1 (f75086b) | Android's window; sets Android up at the first start and removes it again (Settings); Android keeps running when it is closed (a setting can make closing stop it), Android apps open from the app grid |
-| `hybris/mw/gbinder-python` | sailfishos-chum/gbinder-python (upstream as submodule `upstream`) | pdx246-1.3.1 (7279310) | python3-gbinder for Waydroid; the spec parses where `sailfishos_version` is not defined, as in the Platform SDK |
-| `hybris/mw/dnsmasq-pdx246` | this port (dnsmasq 2.93 as submodule `upstream`) | main (ab82114) | dnsmasq for Waydroid's container network, not in Jolla's repositories; not `hybris/mw/dnsmasq`, which `build_packages.sh` would take for AOSP's `external/dnsmasq` |
+| `hybris/mw/waydroid` | sailfishos-open/waydroid (upstream 1.6.3 as submodule `upstream`) | pdx246-1.6.3 (682b1c8; patches in `rpm/`) | Android apps |
+| `hybris/mw/waydroid-runner` | sailfishos-open/waydroid-runner | pdx246-0.3.1 (70d7dfe) | Android's window; sets Android up at the first start and removes it again (Settings); Android keeps running when it is closed (a setting can make closing stop it), Android apps open from the app grid |
+| `hybris/mw/gbinder-python` | sailfishos-chum/gbinder-python (upstream as submodule `upstream`) | pdx246-1.3.1 (f51c96d) | python3-gbinder for Waydroid; the spec parses where `sailfishos_version` is not defined, as in the Platform SDK |
+| `hybris/mw/dnsmasq-pdx246` | this port (dnsmasq 2.93 as submodule `upstream`) | main (99686b5) | dnsmasq for Waydroid's container network, not in Jolla's repositories; not `hybris/mw/dnsmasq`, which `build_packages.sh` would take for AOSP's `external/dnsmasq` |
 | `hybris/mw/pulseaudio-modules-droid` | mer-hybris/pulseaudio-modules-droid | pdx246-14.2.110 (bfe2cf3; 14.2.110 is the version in Sailfish OS 5.2.0.22) | PulseAudio crashed at every stop (with `unload_call_exit` in droid-configs) |
 | `hybris/mw/droid-hal-img-boot-pdx246` | this port | main | boot and recovery image package |
 
