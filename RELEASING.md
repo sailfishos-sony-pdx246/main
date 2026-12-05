@@ -30,7 +30,7 @@ published. The build itself is described in [BUILD.md](BUILD.md), the installati
    LineageOS builds) and `BUILD.md` (release numbers, branches and commits, steps).
 4. Sailfish OS runs on any LineageOS 23.2 build for pdx246 (Android 16); INSTALL.md section 1
    names the builds it was tested with. When a newer 23.2 build is out, test the release on it
-   (section 3) and add it to INSTALL.md and to the web installer (section 4, step 8). The device
+   (section 3) and add it to INSTALL.md and to the web installer (section 4, step 9). The device
    repositories in `local_manifests/pdx246.xml` are the sources of the port's own kernel and
    device tree. Sailfish OS boots its own kernel, so the kernel fixes of a LineageOS build reach
    it only through the kernel's `hybris-23.2` branch: merge the kernel commit of the newest 23.2
@@ -53,13 +53,24 @@ debugging aids installed on a test phone by hand never belong in the image.
 
 ## 3. Test
 
-Flash the image with `flash.sh` onto a phone running the newest LineageOS 23.2 build, as
+First update a phone that runs the previous release through the package repository. Put the
+packages the release changed into the testing repository,
+`https://sailfish.jzab.de/repo/pdx246-testing/<Sailfish OS release>/aarch64/` (as in section 4,
+step 2), and add it on the phone as root:
+`ssu ar pdx246-testing 'https://sailfish.jzab.de/repo/pdx246-testing/%(release)/%(arch)/'`.
+`zypper ref` and `zypper up` should then install exactly those packages, and
+`zypper dup --dry-run` should have nothing to do. Remove the testing repository again with
+`ssu rr pdx246-testing`.
+
+Then flash the image with `flash.sh` onto a phone running the newest LineageOS 23.2 build, as
 INSTALL.md describes (a fresh install, not a phone updated package by package), and check:
 
 - the first start: language, encryption, security code, setup;
 - calls, SMS, Wi-Fi and the camera: the parts a kernel update breaks first;
 - Waydroid: Android set up from the Waydroid app (INSTALL.md section 8), an Android app with
   network, and after a reboot no Waydroid until the app is opened;
+- the package repository: `ssu lr` lists `adaptation-community`, `zypper ref` works and
+  `zypper up` has nothing to do;
 - what the release changed.
 
 Check the whole list below only when the release changes the drivers' side of the port: the
@@ -84,20 +95,28 @@ Fix what fails, or list it in the known issues.
 ## 4. Publish
 
 1. Collect the assets: the image zip, its `.packages` list and a `SHA256SUMS` of both.
-2. Write the release notes: what's new, upgrading from the previous release, before you install,
+2. Put the release's packages into the package repository,
+   `https://sailfish.jzab.de/repo/pdx246/<Sailfish OS release>/aarch64/`: the packages of the
+   image's `.packages` list that came from `droid-local-repo` and are not there yet, the same
+   files that were tested. Copy them with rsync over SSH, check their SHA-256 on the server and
+   update the metadata with `createrepo_c --update --general-compress-type=gz .`. A published
+   file is never replaced (a rebuilt package gets a new version or release number), older
+   versions stay, and a new Sailfish OS release gets its directory only with the port's whole
+   package set: an upgrade can replace or remove the packages missing from it.
+3. Write the release notes: what's new, upgrading from the previous release, before you install,
    the files with their checksums, what works, known issues, sources and credits.
-3. Check the pushed commits, the release notes and the text assets for private data: IP and MAC
+4. Check the pushed commits, the release notes and the text assets for private data: IP and MAC
    addresses, serial numbers, IMEIs, phone numbers, network names, local paths.
-4. Tag the release commit and push the tag:
+5. Tag the release commit and push the tag:
    `git tag v<release>-<date>` and `git push origin v<release>-<date>`.
-5. Create the release as a draft:
+6. Create the release as a draft:
    `gh release create v<release>-<date> --repo sailfishos-sony-pdx246/main --draft --verify-tag --title "<title>" --notes-file release-notes.md <assets>`.
-6. Compare the digests GitHub computed with `SHA256SUMS`, using the draft's id from
+7. Compare the digests GitHub computed with `SHA256SUMS`, using the draft's id from
    `gh api repos/sailfishos-sony-pdx246/main/releases --jq '.[] | select(.draft) | .id'`:
    `gh api repos/sailfishos-sony-pdx246/main/releases/<id> --jq '.assets[] | "\(.digest) \(.name)"'`.
-7. Publish the draft as the latest release:
+8. Publish the draft as the latest release:
    `gh api -X PATCH repos/sailfishos-sony-pdx246/main/releases/<id> -F draft=false -f make_latest=true`.
-8. Add the release to the web installer: its tag, image file name, size and SHA-256 in `releases`
+9. Add the release to the web installer: its tag, image file name, size and SHA-256 in `releases`
    in `js/device-pdx246.js` of `web-installer`, and push; GitHub Pages publishes it within a
    minute. Until then the page warns that the image is unknown. A newly tested LineageOS build
    goes first in `lineage.releases`: its tag and link, its OTA zip's name, size and SHA-256 (the

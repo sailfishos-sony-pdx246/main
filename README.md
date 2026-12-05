@@ -37,6 +37,8 @@ Tested on the developer's phone (XQ-ES54):
   keeps running in the background, the Android apps you install start from the app grid, and
   their notifications appear in Sailfish OS; Android's storage is the folder `android_storage`
   in Sailfish OS; optionally with Google Play
+- Updates of the port's packages from its own package repository, with `zypper up`
+  ([INSTALL.md](INSTALL.md), section 7)
 
 ## Known issues
 
@@ -53,9 +55,9 @@ Tested on the developer's phone (XQ-ES54):
   call" ends the whole conference. This comes from Sailfish OS's call handling, not from the
   port.
 - The hotspot runs on 2.4 GHz only.
-- No update channel yet: a new version means flashing again, which erases the userdata
-  partition. Never run `zypper dup` or `version --dup`: it removes the port's packages
-  ([INSTALL.md](INSTALL.md), section 7).
+- Upgrading to a new Sailfish OS release works only once the port supports that release: an
+  upgrade (`version --dup`, `sfos-upgrade`) to a release that the port's package repository does
+  not have yet removes the port's packages ([INSTALL.md](INSTALL.md), section 7).
 - Not tested yet: reading NFC NDEF tags, NFC card emulation.
 
 ## Repositories
@@ -74,6 +76,9 @@ All in [github.com/sailfishos-sony-pdx246](https://github.com/sailfishos-sony-pd
 | `libhybris`, `libhybris-source`, `ofono-binder-plugin-ext-qti`, `geoclue-providers-hybris`, `libncicore`, `nfcd-binder-plugin`, `droid-bthelper`, `waydroid`, `waydroid-runner`, `gbinder-python`, `pulseaudio-modules-droid` | middleware with this port's fixes (branches `pdx246-*`) |
 | `dnsmasq-pdx246` | dnsmasq for Waydroid's container network (Jolla's repositories do not have it) |
 | `waydroid-ota` | Waydroid's download channel: the Android images the port is tested with |
+
+The port's packages for phones are in its package repository,
+https://sailfish.jzab.de/repo/pdx246/, one directory per Sailfish OS release.
 
 ## Licences
 

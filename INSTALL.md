@@ -159,16 +159,37 @@ images to the `_a` partitions; from fastbootd (`fastboot reboot fastboot`), flas
 
 ## 7. Updates
 
-There is no update channel yet: a new image means flashing again (section 4), which erases the
-userdata partition, Android's apps and data in Waydroid included. Package updates through
-`zypper` will follow once the port has a package repository.
+The port's packages are in its own repository, https://sailfish.jzab.de/repo/pdx246/, with one
+directory for each Sailfish OS release the port supports. Images since the ninth release set it
+up as `adaptation-community` (`ssu lr` lists it), so the port's updates arrive like Jolla's own.
+As root (`devel-su`):
 
-**Never run `zypper dup`, `version --dup` or `sfos-upgrade` on this port.** Its packages are in
-no repository, so a distribution upgrade replaces them with other builds or removes them: a test
-run planned to remove droid-config-pdx246, droid-hal-version-pdx246 and libhybris' graphics
-libraries, to install a software renderer instead, and to downgrade the port's GPS, NFC, VoLTE and
-sensor fixes. The phone would most likely not start its user interface afterwards. Before you
-confirm a `zypper up`, check that it does not replace one of the port's packages either.
+```
+zypper ref
+zypper up
+```
+
+The eighth release does not set the repository up yet. Add it once, as root, and update: the
+update brings the ninth release's droid-config-pdx246, which then owns the file.
+
+```
+curl -fo /usr/share/ssu/features.d/adaptation-community-pdx246.ini https://raw.githubusercontent.com/sailfishos-sony-pdx246/droid-config-pdx246/main/sparse/usr/share/ssu/features.d/adaptation-community-pdx246.ini
+ssu ur
+zypper ref
+zypper up
+```
+
+Older releases need flashing again (section 4), which erases the userdata partition, Android's
+apps and data in Waydroid included.
+
+**Upgrade to a new Sailfish OS release (`version --dup`, `sfos-upgrade`, or `ssu re` and
+`zypper dup`) only once the port's release notes say that it supports that release.** An
+upgrade needs the port's repository for the new release. Without it, neither zypper nor
+PackageKit stops: the upgrade replaces the port's packages with other builds or removes them. A
+test run planned to remove droid-config-pdx246, droid-hal-version-pdx246 and libhybris' graphics
+libraries, to install a software renderer instead, and to downgrade the port's GPS, NFC, VoLTE
+and sensor fixes. The phone would most likely not start its user interface afterwards. On a
+release without the repository, `zypper dup` does the same.
 
 ## 8. Android apps with Waydroid
 
