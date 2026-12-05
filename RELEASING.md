@@ -32,7 +32,10 @@ published. The build itself is described in [BUILD.md](BUILD.md), the installati
    names the builds it was tested with. When a newer 23.2 build is out, test the release on it
    (section 3) and add it to INSTALL.md and to the web installer (section 4, step 8). The device
    repositories in `local_manifests/pdx246.xml` are the sources of the port's own kernel and
-   device tree; they move only when those are rebased.
+   device tree. Sailfish OS boots its own kernel, so the kernel fixes of a LineageOS build reach
+   it only through the kernel's `hybris-23.2` branch: merge the kernel commit of the newest 23.2
+   build into it (its 5.10 LTS updates and the fixes of Android's security bulletins), build the
+   Android half and steps `d` and `imgboot` (section 2), and test that kernel with the release.
 5. If the release is tested with other Android images for Waydroid: put their entries from
    Waydroid's channel (ota.waydro.id) into `waydroid-ota` (`system/lineage/waydroid_arm64/VANILLA.json`,
    `vendor/waydroid_arm64/HALIUM_16.json`) and their dates into INSTALL.md section 8. Phones set
