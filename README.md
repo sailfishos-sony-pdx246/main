@@ -8,14 +8,14 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 A community port of Sailfish OS 5.2.0.22 to the Sony Xperia 10 VI (XQ-ES54, XQ-ES72), built
 with libhybris on top of the LineageOS 23.2 (Android 16) port for the same phone.
 
-**Status:** seventh release (2026-11-21): Sailfish OS 5.2.0.22 on any LineageOS 23.2 build for
-pdx246 (tested with the builds of 2026-11-02 and 2026-09-24). Download the image from the
-[releases](https://github.com/sailfishos-sony-pdx246/main/releases/latest) and flash it as
+**Status:** eighth release (2026-12-05): Sailfish OS 5.2.0.22 on any LineageOS 23.2 build for
+pdx246 (tested with the builds of 2026-11-28, 2026-11-02 and 2026-09-24). Download the image from
+the [releases](https://github.com/sailfishos-sony-pdx246/main/releases/latest) and flash it as
 [INSTALL.md](INSTALL.md) describes, or from Chrome, Edge or Brave with the
-[web installer](https://sailfishos-sony-pdx246.github.io/web-installer/), or build it yourself ([BUILD.md](BUILD.md)).
-Android apps run with Waydroid, which is part of the image: the Waydroid app sets Android up at
-its first start, without or with Google apps, and Settings can remove it again
-([INSTALL.md](INSTALL.md), section 8).
+[web installer](https://sailfishos-sony-pdx246.github.io/web-installer/), or build it yourself
+([BUILD.md](BUILD.md)). Android apps run with Waydroid, which is part of the image: the Waydroid
+app sets Android up at its first start, without or with Google apps, and Settings can remove it
+again ([INSTALL.md](INSTALL.md), section 8).
 
 ## What works
 
@@ -35,7 +35,8 @@ Tested on the developer's phone (XQ-ES54):
   networks)
 - Android apps with Waydroid: graphics with the GPU, touch, network, audio and video; Android
   keeps running in the background, the Android apps you install start from the app grid, and
-  their notifications appear in Sailfish OS; optionally with Google Play
+  their notifications appear in Sailfish OS; Android's storage is the folder `android_storage`
+  in Sailfish OS; optionally with Google Play
 
 ## Known issues
 

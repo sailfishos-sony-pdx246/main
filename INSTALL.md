@@ -28,8 +28,8 @@ There are two ways to install it:
     [Sony's unlock page](https://opendevices.sony.net/aosp-on-xperia-open-devices/get-started/unlock-bootloader/).
     Unlocking erases the phone and removes Sony's DRM keys for good.
   - Besides the image zip, the page needs a LineageOS 23.2 OTA zip for pdx246, preferably the
-    newest one tested with Sailfish OS: `lineage-23.2-20261102-UNOFFICIAL-pdx246.zip` from
-    [release v23.2-20261102](https://github.com/johanneszab/lineageos-pdx246-releases/releases/tag/v23.2-20261102).
+    newest one: `lineage-23.2-20261128-UNOFFICIAL-pdx246.zip` from
+    [release v23.2-20261128](https://github.com/johanneszab/lineageos-pdx246-releases/releases/tag/v23.2-20261128).
   - This option is new: it has run on a phone with Sailfish OS, not yet on one with Sony's
     Android.
   - The page's other options install over LineageOS, install again (section 4) and go back to
@@ -52,13 +52,13 @@ There are two ways to install it:
    (system, system_ext, product, vendor, vendor_dlkm, odm). Sailfish OS runs on top of these
    Android partitions of slot a and never uses slot b. Any LineageOS 23.2 build for pdx246
    works ([releases](https://github.com/johanneszab/lineageos-pdx246-releases/releases));
-   Sailfish OS was tested with the builds of 2026-11-02 (v23.2-20261102, the newest) and
-   2026-09-24 (v23.2-20260924). LineageOS 24 does not work: it is Android 17, and Sailfish OS
-   is built for Android 16. Install it the usual LineageOS way, with its `recovery.img` and an
-   `adb sideload` of the OTA zip. A sideload and an OTA update both write the inactive slot:
-   an install that went to slot b has to be repeated so that slot a holds it. The LineageOS
-   install also writes `vbmeta_a` with verification disabled, which the unsigned Sailfish OS
-   boot image needs.
+   Sailfish OS was tested with the builds of 2026-11-28 (v23.2-20261128, the newest),
+   2026-11-02 (v23.2-20261102) and 2026-09-24 (v23.2-20260924). LineageOS 24 does not work: it
+   is Android 17, and Sailfish OS is built for Android 16. Install it the usual LineageOS way,
+   with its `recovery.img` and an `adb sideload` of the OTA zip. A sideload and an OTA update
+   both write the inactive slot: an install that went to slot b has to be repeated so that
+   slot a holds it. The LineageOS install also writes `vbmeta_a` with verification disabled,
+   which the unsigned Sailfish OS boot image needs.
 4. **Boot LineageOS to the home screen once** and leave it running for a minute, so that the
    Virtual A/B merge completes. Until then, fastbootd refuses to flash userdata.
 5. **Download the images of the LineageOS release you installed:** `boot.img`,
@@ -187,6 +187,14 @@ What to expect:
   app's running service stay in Android: a ringing Android alarm or timer is heard, but you stop
   it in Waydroid, and a music app's controls appear only there.
 - Android follows Sailfish OS's time zone and its 24-hour clock setting.
+- Android's storage (its Download, Pictures, DCIM and other folders) is the folder
+  `android_storage` in your Sailfish OS home folder, for Sailfish OS's apps too. Files copied
+  there appear in Android's apps the next time the Waydroid window comes to the front, and the
+  photos Android saves appear in Sailfish OS's Gallery. Android can open and delete the files
+  that Sailfish OS puts there, but not change them.
+- If Android's session ends unexpectedly, the Waydroid window offers **Restart Android**. With
+  the window closed, Waydroid restarts Android once by itself and stops it if it fails again
+  within five minutes.
 - Android comes without or with Google apps; you choose when you set it up. Without them,
   apps that depend on Google's services may not work, and notifications that come through
   Google's push service do not arrive. With them, Android has Google Play and Google's
