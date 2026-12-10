@@ -36,7 +36,7 @@ Tested on the developer's phone (XQ-ES54):
 - Android apps with Waydroid: graphics with the GPU, touch, network, audio and video; Android
   keeps running in the background, the Android apps you install start from the app grid, and
   their notifications appear in Sailfish OS; Android's storage is the folder `android_storage`
-  in Sailfish OS; optionally with Google Play
+  in Sailfish OS; optionally with Google Play; Android's updates from Settings
 - Updates of the port's packages from its own package repository, with `zypper up`
   ([INSTALL.md](INSTALL.md), section 7)
 

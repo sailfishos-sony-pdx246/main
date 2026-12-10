@@ -240,6 +240,17 @@ page, sign in there with your Google account and register the ID. Then stop Andr
 Waydroid cover, open Waydroid again and sign in to Google Play. If Google Play still reports an
 uncertified device, wait a few minutes and restart Android once more.
 
+**Updating Android:** Waydroid's LineageOS 20 images are built rarely (four times in 2026 so
+far), so Android gets no monthly security updates: the images the port is tested with have
+Android's security patch level of 2026-02-01. When the port has tested a newer build, its
+download channel offers it, and Settings, Apps, Waydroid shows the build and its download size.
+**Update Android** then has the Waydroid app stop Android, download only the images newer than
+the installed ones, check and unpack them over the old ones, and start Android again. Android's
+apps, their data and `android_storage` stay. **Cancel** works until the unpacking begins. The
+button comes with version 0.12.0 of the Waydroid app; the ninth release gets it with `zypper up`
+(section 7). Without it, stop Android on the Waydroid cover and run `waydroid upgrade` as root
+(`devel-su`), which does the same.
+
 **Removing Android:** **Remove Android** in Settings, Apps, Waydroid stops Android and deletes
 it with its apps and their data, which frees its space (about 2 GB, or 3 GB with Google apps,
 plus the apps). Opening Waydroid then offers to set Android up again, also the way to change
