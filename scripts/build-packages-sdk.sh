@@ -9,7 +9,7 @@
 # build-logs/ next to the tree.
 # Steps, in order (default: all): d c pa mw dynparts geoclue imsqti nfc bthelper dnsmasq
 #   gbinder-python waydroid-sensors waydroid runner g imgboot v i
-# Extra steps (not in the default list): libhybris, padroid
+# Extra steps (not in the default list): libhybris, padroid, waydroid-overlay
 # Each step logs to pkg-<date>-<step>.log and the run stops at the first failure,
 # so it can be resumed by naming the remaining steps.
 # After d, always rebuild imgboot too: droid-hal-pdx246-img-boot requires the exact
@@ -152,6 +152,9 @@ for step in "$@"; do
 	# launching (Android apps' launchers, notification taps) and Android's setup at the first start.
 	# -N: the version comes from the spec; upstream's tags would make it 0.3.1.
 	runner) run runner $BP -o -N --mw=waydroid-runner --spec=rpm/waydroid-runner.spec ;;
+	# Android parts that Waydroid mounts over its images (a window per Android app), built from
+	# source in a LineageOS 20 tree; the repo holds the binaries (see its README).
+	waydroid-overlay) run waydroid-overlay $BP -o -N --mw=waydroid-overlay-pdx246 --spec=rpm/waydroid-overlay-pdx246.spec ;;
 	g) run g $BP -g ;;                      # droidmedia, gst-droid
 	imgboot) run imgboot $BP -o -N --mw=droid-hal-img-boot-pdx246 ;;
 	v) run v-config config_in
