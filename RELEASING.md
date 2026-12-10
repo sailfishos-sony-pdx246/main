@@ -6,8 +6,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 # Making a release
 
 How a release of the Sailfish OS port for the Sony Xperia 10 VI is prepared, built, tested and
-published. The build itself is described in [BUILD.md](BUILD.md), the installation in
-[INSTALL.md](INSTALL.md).
+published, and how a package update reaches phones between releases (the last section). The
+build itself is described in [BUILD.md](BUILD.md), the installation in [INSTALL.md](INSTALL.md).
 
 ## Names
 
@@ -39,7 +39,9 @@ published. The build itself is described in [BUILD.md](BUILD.md), the installati
 5. If the release is tested with other Android images for Waydroid: put their entries from
    Waydroid's channel (ota.waydro.id) into `waydroid-ota` (`system/lineage/waydroid_arm64/VANILLA.json`,
    `vendor/waydroid_arm64/HALIUM_16.json`) and their dates into INSTALL.md section 8. Phones set
-   Android up from that channel, so its files change only together with a tested release.
+   Android up from that channel, and Settings, Apps, Waydroid offers its newer entries to phones
+   that have Android already (waydroid-runner 0.12.0 and later), so its files change only
+   together with a tested release.
 
 ## 2. Build
 
@@ -122,3 +124,25 @@ Fix what fails, or list it in the known issues.
    goes first in `lineage.releases`: its tag and link, its OTA zip's name, size and SHA-256 (the
    page names the newest one for the option "Install Sailfish OS from Sony's Android") and the
    sums of its images. Other 23.2 builds are accepted with a note.
+
+## Package updates between releases
+
+A fixed or improved package can reach phones before the next release: the package repository
+serves it to `zypper up` (INSTALL.md section 7). Such an update has no image, no tag and no GitHub
+release.
+
+1. Raise the package's version or release number (a published file is never replaced), commit
+   and push its repository, build the package (BUILD.md) and test it on a phone, installed with
+   `rpm -Uvh`.
+2. Put the tested file into the testing repository, as in section 4, step 2.
+3. On a phone with the published version (go back to it with `rpm -Uvh --oldpackage` if needed),
+   add the testing repository as in section 3 and run `zypper ref`. `zypper lu` should list
+   exactly the new package, and `zypper up` should install the tested file: compare
+   `rpm -q --qf '%{SIGMD5}\n' <name>` on the phone with `rpm -qp --qf '%{SIGMD5}\n' <file>`.
+   `zypper dup --dry-run` should have nothing to do. Remove the testing repository again with
+   `ssu rr pdx246-testing`.
+4. Put the same file into the package repository (section 4, step 2); phones get it with their
+   next `zypper up`.
+5. Pin the pushed commit in `local_manifests/*.xml`, update BUILD.md, and INSTALL.md and README.md
+   where users see the change, and push this repository: the next release's image then builds
+   the same package.
