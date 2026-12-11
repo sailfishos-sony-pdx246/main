@@ -41,7 +41,10 @@ build itself is described in [BUILD.md](BUILD.md), the installation in [INSTALL.
    `vendor/waydroid_arm64/HALIUM_16.json`) and their dates into INSTALL.md section 8. Phones set
    Android up from that channel, and Settings, Apps, Waydroid offers its newer entries to phones
    that have Android already (waydroid-runner 0.12.0 and later), so its files change only
-   together with a tested release.
+   together with a tested release. The Android parts for a window per Android app
+   (`waydroid-overlay-pdx246`) are built for the channel's images: build them for the new images
+   (its README) and test the windows with them in the same release, as Android set up from other
+   images runs in one window.
 
 ## 2. Build
 
