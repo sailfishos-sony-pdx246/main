@@ -302,6 +302,12 @@ through the droid-config-pdx246-out-of-image-files package and the kickstart's p
   `sdk-assistant` without `-y`) does not show its question when the output goes into a pipe:
   sudo runs the command in the background of its own pseudo-terminal, and the read suspends it.
   `build-packages-sdk.sh` avoids all of them.
+- Once a droid-config with the port's package repository (its ssu feature file for
+  `adaptation-community`) is installed in the build target, zypper there cannot refresh that
+  repository (the server has none for the target's release), and `build_packages.sh -c` stops
+  with "Could not determine if community-adaptation package is available".
+  `build-packages-sdk.sh` turns the repository off in the target first (`ssu dr
+  adaptation-community`): the target takes the port's packages from `droid-local-repo` only.
 - Packages built from `repo` checkouts carry `+HEAD` in their version where a branch checkout
   has the branch name; they sort below such builds, which matters only when mixing both on one
   phone.

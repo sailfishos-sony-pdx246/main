@@ -74,6 +74,15 @@ upstream_mw() {
 
 case " $* " in *" d "*) case " $* " in *" imgboot "*) ;; *) echo "Note: step d without imgboot; the image step will fail on the img-boot version pin." ;; esac ;; esac
 
+# The build target takes the port's packages from droid-local-repo only. droid-config carries
+# the port's package repository since release 9 (an ssu feature file for adaptation-community);
+# installed in the target, it points that repository at the server with the target's own
+# release (5.1.0.11 here), which the server does not have. zypper's refresh in the target then
+# fails, its searches exit with 106, and build_packages.sh -c stops ("Could not determine if
+# community-adaptation package is available", 2026-12-11). Off in the target; ssu dr does
+# nothing when it is off already.
+run target-repo sdk-assistant -y maintain "$VENDOR-$DEVICE-$PORT_ARCH" ssu dr adaptation-community
+
 for step in "$@"; do
 	case $step in
 	d) run d $BP -d ;;                      # droid-hal-pdx246 (rpm/)
