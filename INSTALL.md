@@ -126,7 +126,9 @@ partition names, flash logical partitions (`vendor_dlkm_a`) from fastbootd only,
 - **Mobile data, LTE and VoLTE** work only after you enable mobile data and choose the SIM
   for data (Settings, Mobile network). Calls over VoLTE need that too.
 - **Developer mode** (Settings, Developer tools) gives you a terminal and SSH.
-- The Jolla Store is not available for this port.
+- **The Jolla Store** works with a Jolla account (Settings, Accounts): it installs Jolla's own
+  apps, such as Notes, Calendar, Email, Documents, Media and Weather. Android App Support is not
+  available for this port; Android apps run with Waydroid (section 8).
 
 ## 4. Flashing again over Sailfish OS
 

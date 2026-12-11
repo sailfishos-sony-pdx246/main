@@ -39,6 +39,8 @@ Tested on the developer's phone (XQ-ES54):
   apps you install start from the app grid, and their notifications appear in Sailfish OS;
   Android's storage is the folder `android_storage` in Sailfish OS; optionally with Google Play;
   Android's updates and uninstalling Android apps from Settings
+- The Jolla Store with a Jolla account: Jolla's own apps, such as Notes, Calendar, Email,
+  Documents, Media and Weather (Android App Support is not available for this port)
 - Updates of the port's packages from its own package repository, with `zypper up`
   ([INSTALL.md](INSTALL.md), section 7)
 
