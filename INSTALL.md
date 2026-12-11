@@ -198,21 +198,35 @@ image; Android itself is downloaded when you set it up in the Waydroid app (belo
 
 What to expect:
 
-- Android runs in the Waydroid app's window. Closing the window keeps Android running in the
-  background: it shows again at once, and its apps can notify you. To stop Android, open
-  Waydroid, go back to the home screen and tap the cross on its cover. To make every close stop
-  it, change **Closing the window** in Settings, Apps, Waydroid.
-- The Android apps you install appear in the app grid and open in the Waydroid window.
-  Android's own apps, such as its Clock or Settings, stay on Android's home screen.
-- Their notifications appear in Sailfish OS; tapping one opens the app. Notifications of an
-  app's running service stay in Android: a ringing Android alarm or timer is heard, but you stop
-  it in Waydroid, and a music app's controls appear only there.
+- Every Android app opens in a window of its own, with its own cover in the app switcher, like
+  Sailfish OS's apps. The Android apps you install appear in the app grid; opening one starts
+  Android if it does not run yet (about 15 seconds, while the app's icon and name show).
+  Closing an app's cover, or Back on its first screen, closes the app. Android keeps running in
+  the background, so its apps open again at once and can notify you; **Stop Android** in
+  Settings, Apps, Waydroid stops it. An app that ended by itself keeps its cover until you
+  close it; showing the cover starts the app again.
+- Android's own apps, such as its Clock or Contacts, are not in the app grid, apart from its
+  browser, the way to a first app store (below). **Android settings** in Settings, Apps,
+  Waydroid opens Android's Settings app, for the permissions, notifications and storage of
+  Android's apps.
+- **A window for each app**, at the top of Settings, Apps, Waydroid, switched off brings back
+  one window for all of Android, from Android's next start: Android runs in the Waydroid app's
+  window, with Android's home screen and its own apps. Closing that window keeps Android running
+  in the background: it shows again at once. To stop Android, open Waydroid, go back to the home
+  screen and tap the cross on its cover. To make every close stop it, change **Closing the
+  window** in the same place.
+- Notifications of Android's apps appear in Sailfish OS, with their pictures, and messages with
+  their conversation; tapping one opens the app. Notifications of an app's running service stay
+  in Android: a ringing Android alarm or timer is heard, but you stop it in the app that rings,
+  and a music app's controls appear only there. Notifications that show only an app's own
+  layout, such as the countdown of a running timer, do not appear.
 - Android follows Sailfish OS's time zone and its 24-hour clock setting.
 - Android's storage (its Download, Pictures, DCIM and other folders) is the folder
   `android_storage` in your Sailfish OS home folder, for Sailfish OS's apps too. Files copied
-  there appear in Android's apps the next time the Waydroid window comes to the front, and the
-  photos Android saves appear in Sailfish OS's Gallery. Android can open and delete the files
-  that Sailfish OS puts there, but not change them.
+  there appear in Android's file picker at once, and in Android's galleries when Android starts
+  or the Waydroid app's own window comes to the front (with a window for each app: tap the
+  Waydroid icon). The photos Android saves appear in Sailfish OS's Gallery. Android can open
+  and delete the files that Sailfish OS puts there, but not change them.
 - If Android's session ends unexpectedly, the Waydroid window offers **Restart Android**. With
   the window closed, Waydroid restarts Android once by itself and stops it if it fails again
   within five minutes.
@@ -229,15 +243,17 @@ and vendor of 2026-10-22 (about 950 MB, or 1.4 GB with Google apps, from Waydroi
 SourceForge), checks their SHA-256 sums and unpacks them. This takes a few minutes and needs
 about 3 GB free in /home, or 4.5 GB with Google apps; use Wi-Fi. If the download server stops
 sending, Waydroid continues where it stopped after 30 seconds. **Cancel** stops the setup, and
-**Try again** starts over. Android then starts in the window after about half a minute. Install
-Android apps inside Android, for example F-Droid from f-droid.org in Android's browser, or from
-Google Play.
+**Try again** starts over. Android then starts, which takes about half a minute. With a window
+for each app, the Waydroid window then only shows that Android is running: close it, Android
+keeps running. Install Android apps inside Android: for example F-Droid, from f-droid.org in
+Android's browser (**Browser** in the app grid, with Android's browser icon), or apps from
+Google Play (in the app grid with Google apps).
 
 **Google Play:** before you sign in, register the device once. Once Android with Google apps
 has started with a network connection, Settings, Apps, Waydroid shows the ID that Google's
 [registration page](https://www.google.com/android/uncertified) asks for: copy it, open the
-page, sign in there with your Google account and register the ID. Then stop Android on the
-Waydroid cover, open Waydroid again and sign in to Google Play. If Google Play still reports an
+page, sign in there with your Google account and register the ID. Then tap **Stop Android**
+there, open Google Play from the app grid and sign in. If Google Play still reports an
 uncertified device, wait a few minutes and restart Android once more.
 
 **Updating Android:** Waydroid's LineageOS 20 images are built rarely (four times in 2026 so
@@ -250,6 +266,17 @@ apps, their data and `android_storage` stay. **Cancel** works until the unpackin
 button comes with version 0.12.0 of the Waydroid app; the ninth release gets it with `zypper up`
 (section 7). Without it, stop Android on the Waydroid cover and run `waydroid upgrade` as root
 (`devel-su`), which does the same.
+
+**Uninstalling Android apps:** **Installed apps** in Settings, Apps, Waydroid lists the Android
+apps you installed; tap one and **Uninstall**. If Android does not run, it starts for this and
+stops again afterwards. The cross that the app grid shows on Android apps' icons in its edit
+mode does not work for them (it answers that Android App Support is not installed).
+
+**A window for each app** comes with the tenth release; a ninth release updated with
+`zypper up` (section 7) gets it at Android's next start, but Android set up before keeps its
+browser out of the app grid. It needs the Android parts that the
+port builds for the images of its download channel (the package waydroid-overlay-pdx246), so
+Android set up from other images runs in one window, and the switch in Settings tells why.
 
 **Removing Android:** **Remove Android** in Settings, Apps, Waydroid stops Android and deletes
 it with its apps and their data, which frees its space (about 2 GB, or 3 GB with Google apps,

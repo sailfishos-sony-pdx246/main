@@ -8,14 +8,14 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 A community port of Sailfish OS 5.2.0.22 to the Sony Xperia 10 VI (XQ-ES54, XQ-ES72), built
 with libhybris on top of the LineageOS 23.2 (Android 16) port for the same phone.
 
-**Status:** ninth release (2026-12-06): Sailfish OS 5.2.0.22 on any LineageOS 23.2 build for
+**Status:** tenth release (2026-12-11): Sailfish OS 5.2.0.22 on any LineageOS 23.2 build for
 pdx246 (tested with the builds of 2026-11-28, 2026-11-02 and 2026-09-24). Download the image from
 the [releases](https://github.com/sailfishos-sony-pdx246/main/releases/latest) and flash it as
 [INSTALL.md](INSTALL.md) describes, or from Chrome, Edge or Brave with the
 [web installer](https://sailfishos-sony-pdx246.github.io/web-installer/), or build it yourself
-([BUILD.md](BUILD.md)). Android apps run with Waydroid, which is part of the image: the Waydroid
-app sets Android up at its first start, without or with Google apps, and Settings can remove it
-again ([INSTALL.md](INSTALL.md), section 8).
+([BUILD.md](BUILD.md)). Android apps run with Waydroid, which is part of the image, each in a
+window of its own: the Waydroid app sets Android up at its first start, without or with Google
+apps, and Settings can remove it again ([INSTALL.md](INSTALL.md), section 8).
 
 ## What works
 
@@ -33,10 +33,12 @@ Tested on the developer's phone (XQ-ES54):
 - USB: MTP, developer mode, charging only, charging with the charging limit from Settings
 - Standby (10-12.5 mA overnight, depending on how long Sailfish OS keeps scanning for Wi-Fi
   networks)
-- Android apps with Waydroid: graphics with the GPU, touch, network, audio and video; Android
-  keeps running in the background, the Android apps you install start from the app grid, and
-  their notifications appear in Sailfish OS; Android's storage is the folder `android_storage`
-  in Sailfish OS; optionally with Google Play; Android's updates from Settings
+- Android apps with Waydroid: graphics with the GPU, touch, network, audio and video; every
+  Android app in a window of its own, with its own cover in the app switcher (a setting brings
+  back one window for all of Android); Android keeps running in the background, the Android
+  apps you install start from the app grid, and their notifications appear in Sailfish OS;
+  Android's storage is the folder `android_storage` in Sailfish OS; optionally with Google Play;
+  Android's updates and uninstalling Android apps from Settings
 - Updates of the port's packages from its own package repository, with `zypper up`
   ([INSTALL.md](INSTALL.md), section 7)
 
@@ -48,9 +50,15 @@ Tested on the developer's phone (XQ-ES54):
 - Rarely, the phone's audio service fails during the start; the keypad for the security code then
   appears after about 40 seconds instead of about 13.
 - Waydroid: notifications of Android apps' running services stay in Android (a ringing alarm or
-  timer, a music app's controls). Without Google apps, apps that depend on Google's services
-  may not work; with them, Google sees Waydroid as an uncertified device (registered once in
-  Settings), and apps that check the device's integrity, like many banking apps, do not work.
+  timer, a music app's controls), and notifications that show only an app's own layout (a
+  running timer's countdown) do not appear. With a window for each app, Android's own apps (its
+  Clock, Contacts) are not in the app grid, apart from its browser, and a home app other than
+  Android's own, such as KISS, shows up as an extra, empty window. After installing an app from
+  a downloaded file, "Open" in the installer leaves the installer's window behind: close it. The
+  app grid's cross does not uninstall Android apps; Settings does. Without Google apps, apps
+  that depend on Google's services may not work; with them, Google sees Waydroid as an
+  uncertified device (registered once in Settings), and apps that check the device's integrity,
+  like many banking apps, do not work.
 - The call screen does not group merged calls into a conference (no participant list); "End
   call" ends the whole conference. This comes from Sailfish OS's call handling, not from the
   port.
@@ -76,6 +84,7 @@ All in [github.com/sailfishos-sony-pdx246](https://github.com/sailfishos-sony-pd
 | `libhybris`, `libhybris-source`, `ofono-binder-plugin-ext-qti`, `geoclue-providers-hybris`, `libncicore`, `nfcd-binder-plugin`, `droid-bthelper`, `waydroid`, `waydroid-runner`, `gbinder-python`, `pulseaudio-modules-droid` | middleware with this port's fixes (branches `pdx246-*`) |
 | `dnsmasq-pdx246` | dnsmasq for Waydroid's container network (Jolla's repositories do not have it) |
 | `waydroid-ota` | Waydroid's download channel: the Android images the port is tested with |
+| `waydroid-overlay-pdx246`, `android_hardware_waydroid` | the Android parts for a window per Android app, built for the images of `waydroid-ota`, and the source of their display driver and task HAL (branch `pdx246-alien`) |
 
 The port's packages for phones are in its package repository,
 https://sailfish.jzab.de/repo/pdx246/, one directory per Sailfish OS release.
@@ -95,4 +104,6 @@ Sailfish OS and its porting kit are Jolla's and mer-hybris'. This port builds on
 Sailfish OS community ports for Sony phones: the Xperia 1/5 IV port (sailfishos-sony-nagara, with
 rinigus' AIDL IMS plugin and droid-bthelper) and the Xperia 10 IV/10 V port (sharks-dev), on
 Halium (droidmedia's Android 16 adaptation, the audio compatibility layer) and on the LineageOS
-23.2 port for the Xperia 10 VI.
+23.2 port for the Xperia 10 VI. Android apps run with Waydroid, with sailfishos-open's packaging
+and runner; the window for each Android app comes from the Sailfish OS port for the Nothing
+Phone (3a) (sfosasteroids).
