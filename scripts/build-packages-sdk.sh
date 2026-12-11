@@ -8,8 +8,8 @@
 # The tree is ANDROID_ROOT from ~/.hadk.env; logs go to $PDX246_LOG_DIR, by default to
 # build-logs/ next to the tree.
 # Steps, in order (default: all): d c pa mw dynparts geoclue imsqti nfc bthelper dnsmasq
-#   gbinder-python waydroid-sensors waydroid runner g imgboot v i
-# Extra steps (not in the default list): libhybris, padroid, waydroid-overlay
+#   gbinder-python waydroid-sensors waydroid runner waydroid-overlay g imgboot v i
+# Extra steps (not in the default list): libhybris, padroid
 # Each step logs to pkg-<date>-<step>.log and the run stops at the first failure,
 # so it can be resumed by naming the remaining steps.
 # After d, always rebuild imgboot too: droid-hal-pdx246-img-boot requires the exact
@@ -30,7 +30,7 @@ BP=rpm/dhd/helpers/build_packages.sh
 cd "$ANDROID_ROOT" || { echo "no ANDROID_ROOT $ANDROID_ROOT"; exit 1; }
 mkdir -p "$LOGDIR" || { echo "cannot create $LOGDIR"; exit 1; }
 [ "$#" -gt 0 ] || set -- d c pa mw dynparts geoclue imsqti nfc bthelper dnsmasq gbinder-python \
-	waydroid-sensors waydroid runner g imgboot v i
+	waydroid-sensors waydroid runner waydroid-overlay g imgboot v i
 
 run() {
 	local step=$1; shift
