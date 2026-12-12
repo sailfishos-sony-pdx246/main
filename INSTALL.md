@@ -246,10 +246,12 @@ SourceForge), checks their SHA-256 sums and unpacks them. This takes a few minut
 about 3 GB free in /home, or 4.5 GB with Google apps; use Wi-Fi. If the download server stops
 sending, Waydroid continues where it stopped after 30 seconds. **Cancel** stops the setup, and
 **Try again** starts over. Android then starts, which takes about half a minute. With a window
-for each app, the Waydroid window then only shows that Android is running: close it, Android
-keeps running. Install Android apps inside Android: for example F-Droid, from f-droid.org in
-Android's browser (**Browser** in the app grid, with Android's browser icon), or apps from
-Google Play (in the app grid with Google apps).
+for each app, the Waydroid window then shows where Android's apps are: in the app grid, each in
+a window of its own. Install Android apps inside Android: for example F-Droid, from f-droid.org
+in Android's browser (the window's **Browser** button, or **Browser** in the app grid), or apps
+from Google Play (the window's button, or Google Play in the app grid, with Google apps). The
+Waydroid window closes once the opened app's window has come over it; closed by hand, Android
+keeps running.
 
 **Google Play:** before you sign in, register the device once. Once Android with Google apps
 has started with a network connection, Settings, Apps, Waydroid shows the ID that Google's

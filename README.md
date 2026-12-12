@@ -52,15 +52,13 @@ Tested on the developer's phone (XQ-ES54):
 - Rarely, the phone's audio service fails during the start; the keypad for the security code then
   appears after about 40 seconds instead of about 13.
 - Waydroid: notifications of Android apps' running services stay in Android (a ringing alarm or
-  timer, a music app's controls), and notifications that show only an app's own layout (a
-  running timer's countdown) do not appear. With a window for each app, Android's own apps (its
-  Clock, Contacts) are not in the app grid, apart from its browser, and a home app other than
-  Android's own, such as KISS, shows up as an extra, empty window. After installing an app from
-  a downloaded file, "Open" in the installer leaves the installer's window behind: close it. The
-  app grid's cross does not uninstall Android apps; Settings does. Without Google apps, apps
-  that depend on Google's services may not work; with them, Google sees Waydroid as an
-  uncertified device (registered once in Settings), and apps that check the device's integrity,
-  like many banking apps, do not work.
+  timer, a music app's controls), and notifications that show only an app's own layout (a running
+  timer's countdown) do not appear. With a window for each app, Android's own apps (its Clock,
+  Contacts) are not in the app grid, apart from its browser, and a home app other than Android's
+  own, such as KISS, shows up as an extra, empty window. The app grid's cross does not uninstall
+  Android apps; Settings does. Without Google apps, apps that depend on Google's services may not
+  work; with them, Google sees Waydroid as an uncertified device (registered once in Settings),
+  and apps that check the device's integrity, like many banking apps, do not work.
 - The call screen does not group merged calls into a conference (no participant list); "End
   call" ends the whole conference. This comes from Sailfish OS's call handling, not from the
   port.
