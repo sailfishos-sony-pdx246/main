@@ -8,7 +8,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 A community port of Sailfish OS 5.2.0.22 to the Sony Xperia 10 VI (XQ-ES54, XQ-ES72), built
 with libhybris on top of the LineageOS 23.2 (Android 16) port for the same phone.
 
-**Status:** tenth release (2026-12-11): Sailfish OS 5.2.0.22 on any LineageOS 23.2 build for
+**Status:** eleventh release (2026-12-12): Sailfish OS 5.2.0.22 on any LineageOS 23.2 build for
 pdx246 (tested with the builds of 2026-11-28, 2026-11-02 and 2026-09-24). Download the image from
 the [releases](https://github.com/sailfishos-sony-pdx246/main/releases/latest) and flash it as
 [INSTALL.md](INSTALL.md) describes, or from Chrome, Edge or Brave with the
@@ -32,7 +32,7 @@ Tested on the developer's phone (XQ-ES54):
   ([INSTALL.md](INSTALL.md), section 3)
 - USB: MTP, developer mode, charging only, charging with the charging limit from Settings
 - Standby (10-12.5 mA overnight, depending on how long Sailfish OS keeps scanning for Wi-Fi
-  networks)
+  networks; 14.9 mA with Android in the background and an account syncing every 30 minutes)
 - Android apps with Waydroid: graphics with the GPU, touch, network, audio and video; every
   Android app in a window of its own, with its own cover in the app switcher (a setting brings
   back one window for all of Android); Android keeps running in the background, the Android
@@ -55,10 +55,12 @@ Tested on the developer's phone (XQ-ES54):
   timer, a music app's controls), and notifications that show only an app's own layout (a running
   timer's countdown) do not appear. With a window for each app, Android's own apps (its Clock,
   Contacts) are not in the app grid, apart from its browser, and a home app other than Android's
-  own, such as KISS, shows up as an extra, empty window. The app grid's cross does not uninstall
-  Android apps; Settings does. Without Google apps, apps that depend on Google's services may not
-  work; with them, Google sees Waydroid as an uncertified device (registered once in Settings),
-  and apps that check the device's integrity, like many banking apps, do not work.
+  own, such as KISS, shows up as an extra, empty window. An installation question left
+  unanswered closes when you go to the home screen (Android ends it as well): start the
+  installation again, for example from the download's notification. The app grid's cross does
+  not uninstall Android apps; Settings does. Without Google apps, apps that depend on Google's
+  services may not work; with them, Google sees Waydroid as an uncertified device (registered
+  once in Settings).
 - The call screen does not group merged calls into a conference (no participant list); "End
   call" ends the whole conference. This comes from Sailfish OS's call handling, not from the
   port.

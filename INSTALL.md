@@ -235,8 +235,7 @@ What to expect:
 - Android comes without or with Google apps; you choose when you set it up. Without them,
   apps that depend on Google's services may not work, and notifications that come through
   Google's push service do not arrive. With them, Android has Google Play and Google's
-  services, but Google sees it as an uncertified device that has to be registered once (below),
-  and apps that check the device's integrity, like many banking apps, do not work.
+  services, but Google sees it as an uncertified device that has to be registered once (below).
 
 **Setting Android up:** open **Waydroid** from the app grid, choose under **Google apps**
 whether Android comes without them or with Google Play, and tap **Set up Android**. Waydroid
