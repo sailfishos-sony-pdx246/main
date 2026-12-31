@@ -7,8 +7,8 @@
 #   $PLATFORM_SDK_ROOT/sdks/sfossdk/sdk-chroot bash /parentroot<this repo>/scripts/build-packages-sdk.sh [step...]
 # The tree is ANDROID_ROOT from ~/.hadk.env; logs go to $PDX246_LOG_DIR, by default to
 # build-logs/ next to the tree.
-# Steps, in order (default: all): d c pa mw dynparts geoclue imsqti nfc bthelper dnsmasq
-#   gbinder-python waydroid-sensors waydroid runner waydroid-overlay g imgboot v i
+# Steps, in order (default: all): d c pa mw dynparts geoclue ofonobinder imsqti nfc bthelper
+#   dnsmasq gbinder-python waydroid-sensors waydroid runner waydroid-overlay g imgboot v i
 # Extra steps (not in the default list): libhybris, padroid
 # Each step logs to pkg-<date>-<step>.log and the run stops at the first failure,
 # so it can be resumed by naming the remaining steps.
@@ -29,8 +29,8 @@ LOGDIR=${PDX246_LOG_DIR:-$(dirname "$ANDROID_ROOT")/build-logs}
 BP=rpm/dhd/helpers/build_packages.sh
 cd "$ANDROID_ROOT" || { echo "no ANDROID_ROOT $ANDROID_ROOT"; exit 1; }
 mkdir -p "$LOGDIR" || { echo "cannot create $LOGDIR"; exit 1; }
-[ "$#" -gt 0 ] || set -- d c pa mw dynparts geoclue imsqti nfc bthelper dnsmasq gbinder-python \
-	waydroid-sensors waydroid runner waydroid-overlay g imgboot v i
+[ "$#" -gt 0 ] || set -- d c pa mw dynparts geoclue ofonobinder imsqti nfc bthelper dnsmasq \
+	gbinder-python waydroid-sensors waydroid runner waydroid-overlay g imgboot v i
 
 run() {
 	local step=$1; shift
@@ -118,6 +118,15 @@ for step in "$@"; do
 			--plus-repo "https://releases.jolla.com/releases/$PORT_RELEASE/jolla-hw/adaptation-common/$PORT_ARCH/" \
 			in "libgbinder-devel>=1.1.47"
 		run geoclue $BP -o --mw=geoclue-providers-hybris --spec=rpm/geoclue-providers-hybris-binder.spec ;;
+	# ofono-binder-plugin: the port's branch in hybris/mw, pdx246-1.1.28 (1.1.28, the version in
+	# Sailfish OS 5.2.0.23, plus the upstream change for cards without applications, in 1.1.42:
+	# without an active eSIM the lock screen waited for the eSIM's state forever). Like geoclue,
+	# it needs a newer library than the 5.1.0.11 target's: libgbinder-radio 1.6.2.
+	ofonobinder)
+		run ofonobinder-libgbinder-radio sdk-assistant -y maintain "$VENDOR-$DEVICE-$PORT_ARCH" zypper -n \
+			--plus-repo "https://releases.jolla.com/releases/$PORT_RELEASE/jolla-hw/adaptation-common/$PORT_ARCH/" \
+			in "libgbinder-devel>=1.1.47" "libgbinder-radio-devel>=1.6.2"
+		run ofonobinder $BP -o --mw=ofono-binder-plugin --spec=rpm/ofono-binder-plugin.spec ;;
 	# AIDL IMS client for oFono (VoLTE, SMS over IMS): rinigus/ofono-binder-plugin-ext-qti with the
 	# port's fixes, branch pdx246-0.1.1-aidl (on tag 0.1.1+aidl, f5bbe27).
 	imsqti) run imsqti $BP -o --mw=ofono-binder-plugin-ext-qti --spec=rpm/ofono-binder-plugin-ext-qti.spec ;;

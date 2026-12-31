@@ -61,8 +61,8 @@ host's `/` under `/parentroot`, so inside the SDK the same tree is `/parentroot$
 
 Download the Sailfish OS 5.1.0.11 SDK parts (check the published checksums). Sailfish OS 5.2
 keeps 5.1's base libraries, so the 5.1.0.11 tooling and target build the port's packages (the
-`geoclue` step adds the newer libgbinder that it needs), and the image step takes everything else
-from the 5.2.0.23 repositories (`RELEASE` below):
+`geoclue` and `ofonobinder` steps add the newer libgbinder and libgbinder-radio that they need),
+and the image step takes everything else from the 5.2.0.23 repositories (`RELEASE` below):
 
 - `https://releases.sailfishos.org/sdk/installers/latest/Jolla-latest-SailfishOS_Platform_SDK_Chroot-i486.tar.bz2`
 - `https://releases.sailfishos.org/sdk/targets/Sailfish_OS-5.1.0.11-Sailfish_SDK_Tooling-i486.tar.7z`
@@ -210,6 +210,7 @@ each package's version from `git describe --tags`; the forks carry the upstream 
 | Path | Upstream | Branch (commit) | Why |
 |---|---|---|---|
 | `hybris/mw/libhybris` | mer-hybris/libhybris | pdx246-0.0.5.58 (a2ae3fc; submodule 92ccb48 from libhybris-source) | getprop/setprop exit abort |
+| `hybris/mw/ofono-binder-plugin` | mer-hybris/ofono-binder-plugin | pdx246-1.1.28 (58c166e; 1.1.28 is the version in Sailfish OS 5.2.0.23) | Without an active eSIM the lock screen never started (upstream's change, in 1.1.42) |
 | `hybris/mw/ofono-binder-plugin-ext-qti` | rinigus/ofono-binder-plugin-ext-qti (AIDL) | pdx246-0.1.1-aidl (e912b7c) | VoLTE ringback, conference, request fixes |
 | `hybris/mw/geoclue-providers-hybris` | mer-hybris/geoclue-providers-hybris | pdx246-0.3.2 (44f88b0; 0.3.2 is the version in Sailfish OS 5.2.0.23) | GNSS on AIDL V1 vendors |
 | `hybris/mw/libncicore` | mer-hybris/libncicore | pdx246-1.2.0 (aa586b5) | NFC reader polling |
@@ -254,7 +255,7 @@ can be resumed with the remaining steps):
 | `c` | droid-config-pdx246 and the adaptation patterns |
 | `pa` | checks out pulseaudio-modules-droid at the pinned commit (built by `mw`) |
 | `mw` | the default middleware set, including libhybris, without mce-plugin-libhybris (only LED backends; the phone has no notification LED) |
-| `dynparts`, `geoclue`, `imsqti`, `nfc`, `bthelper` | the middleware above |
+| `dynparts`, `geoclue`, `ofonobinder`, `imsqti`, `nfc`, `bthelper` | the middleware above |
 | `dnsmasq`, `gbinder-python`, `waydroid-sensors` | Waydroid's dependencies that Jolla's repositories do not have. mb2 skips `%prep`, so the steps apply a spec's patches themselves where needed (waydroid-sensors' for GCC 13) |
 | `waydroid` | Waydroid 1.6.3 with the port's patches, applied by the step for the same reason |
 | `runner` | waydroid-runner 0.13.6 with the background mode, app launching, a window per Android app, the close setting, Android's setup at the first start, its update and removal, and uninstalling Android apps in Settings |

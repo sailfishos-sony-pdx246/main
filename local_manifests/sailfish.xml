@@ -36,6 +36,8 @@
   <!-- Middleware with this port's fixes -->
   <project path="hybris/mw/libhybris" name="libhybris" remote="pdx246"
            revision="a2ae3fce4d43dc3acafa04573f415c9090115f0d" upstream="pdx246-0.0.5.58" sync-s="true" />
+  <project path="hybris/mw/ofono-binder-plugin" name="ofono-binder-plugin" remote="pdx246"
+           revision="58c166e240bc7e24b9a8e17dc7eaf42519dac200" upstream="pdx246-1.1.28" />
   <project path="hybris/mw/ofono-binder-plugin-ext-qti" name="ofono-binder-plugin-ext-qti" remote="pdx246"
            revision="e912b7c759ae86693e098da6e477a878244484a8" upstream="pdx246-0.1.1-aidl" />
   <project path="hybris/mw/geoclue-providers-hybris" name="geoclue-providers-hybris" remote="pdx246"
