@@ -51,7 +51,7 @@ of the latest release.
 
 ```sh
 git clone https://github.com/sailfishos-sony-pdx246/main.git
-git -C main checkout v5.2.0.23-20261231
+git -C main checkout v5.2.0.23-20261231-2
 ```
 
 Paths below: `<main>` is this checkout and `$ANDROID_ROOT` the Android tree; the SDKs see the

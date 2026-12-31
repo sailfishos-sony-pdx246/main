@@ -12,7 +12,7 @@ build itself is described in [BUILD.md](BUILD.md), the installation in [INSTALL.
 ## Names
 
 - **Tag:** `v<Sailfish OS release>-<YYYYMMDD>` on this repository's release commit, a lightweight
-  tag, for example `v5.2.0.22-20261101`.
+  tag, for example `v5.2.0.22-20261101`. A second release on the same day ends in `-2`.
 - **Title:** `Sailfish OS <release> for the Xperia 10 VI (<YYYY-MM-DD>)`.
 - **Image:** `Sailfish_OS-<release>-pdx246-0.0.1.<YYYYMMDDHHMM>.zip`. The number is the build stamp
   of droid-hal-version-pdx246 (BUILD.md step `v`), so every build has its own.
@@ -77,7 +77,10 @@ to the new release loses the port's packages.
 Then flash the image with `flash.sh` onto a phone running the newest LineageOS 23.2 build, as
 INSTALL.md describes (a fresh install, not a phone updated package by package), and check:
 
-- the first start: language, encryption, security code, setup;
+- the first start: language, encryption, security code, setup, and the lock screen after the
+  tutorial, with a SIM card that asks for its PIN;
+- the start without an active eSIM, the usual case for users: the eSIM chip is then a card
+  without applications. On a phone with an eSIM profile, simulate it;
 - calls, SMS, Wi-Fi and the camera: the parts a kernel update breaks first;
 - Waydroid: Android set up from the Waydroid app (INSTALL.md section 8), an Android app with
   network, and after a reboot no Waydroid until the app is opened;

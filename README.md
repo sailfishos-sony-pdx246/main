@@ -8,7 +8,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 A community port of Sailfish OS 5.2.0.23 to the Sony Xperia 10 VI (XQ-ES54, XQ-ES72), built
 with libhybris on top of the LineageOS 23.2 (Android 16) port for the same phone.
 
-**Status:** twelfth release (2026-12-31): Sailfish OS 5.2.0.23 on any LineageOS 23.2 build for
+**Status:** thirteenth release (2026-12-31): Sailfish OS 5.2.0.23 on any LineageOS 23.2 build for
 pdx246 (tested with the builds of 2026-11-28, 2026-11-02 and 2026-09-24). Download the image from
 the [releases](https://github.com/sailfishos-sony-pdx246/main/releases/latest) and flash it as
 [INSTALL.md](INSTALL.md) describes, or from Chrome, Edge or Brave with the
@@ -23,6 +23,8 @@ Tested on the developer's phone (XQ-ES54):
 
 - Calls over VoLTE (ringback tone, DTMF, mic mute, hold, swap, merging into a conference), SMS
   (with delivery reports), USSD, mobile data on LTE
+- A SIM card (with its PIN) and the phone's eSIM, one of them or both at the same time on LTE; an
+  eSIM has to be set up before the installation ([INSTALL.md](INSTALL.md), section 1)
 - Wi-Fi, Wi-Fi hotspot (2.4 GHz), Bluetooth (audio and headset calls)
 - Audio: speaker, earpiece, wired headphones
 - Cameras: back (including the ultrawide) and front, photos and videos with sound; video
@@ -65,6 +67,7 @@ Tested on the developer's phone (XQ-ES54):
 - The call screen does not group merged calls into a conference (no participant list); "End
   call" ends the whole conference. This comes from Sailfish OS's call handling, not from the
   port.
+- Without an eSIM, the settings show SIM card 2 as "unknown": it is the phone's empty eSIM.
 - The hotspot runs on 2.4 GHz only.
 - Upgrading to a new Sailfish OS release works only once the port supports that release: an
   upgrade (`version --dup`, `sfos-upgrade`) to a release that the port's package repository does
@@ -84,7 +87,7 @@ All in [github.com/sailfishos-sony-pdx246](https://github.com/sailfishos-sony-pd
 | `droid-hal-version-pdx246` | image version package |
 | `droid-hal-img-boot-pdx246` | boot and recovery image package |
 | `android_device_sony_pdx246`, `android_kernel_sony_sm6450` | the LineageOS port's device tree and kernel with the Sailfish OS changes (branch `hybris-23.2`) |
-| `libhybris`, `libhybris-source`, `ofono-binder-plugin-ext-qti`, `geoclue-providers-hybris`, `libncicore`, `nfcd-binder-plugin`, `droid-bthelper`, `waydroid`, `waydroid-runner`, `gbinder-python`, `pulseaudio-modules-droid` | middleware with this port's fixes (branches `pdx246-*`) |
+| `libhybris`, `libhybris-source`, `ofono-binder-plugin`, `ofono-binder-plugin-ext-qti`, `geoclue-providers-hybris`, `libncicore`, `nfcd-binder-plugin`, `droid-bthelper`, `waydroid`, `waydroid-runner`, `gbinder-python`, `pulseaudio-modules-droid` | middleware with this port's fixes (branches `pdx246-*`) |
 | `dnsmasq-pdx246` | dnsmasq for Waydroid's container network (Jolla's repositories do not have it) |
 | `waydroid-ota` | Waydroid's download channel: the Android images the port is tested with |
 | `waydroid-overlay-pdx246`, `android_hardware_waydroid` | the Android parts for a window per Android app, built for the images of `waydroid-ota`, and the source of their display driver and task HAL (branch `pdx246-alien`) |

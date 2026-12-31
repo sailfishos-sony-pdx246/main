@@ -68,7 +68,10 @@ There are two ways to install it:
    copy of the dynamic partitions), and the Sailfish OS kernel and the LineageOS modules do not
    mix, so going back means flashing all of them. Flashing again over Sailfish OS needs the
    first three (section 4).
-6. Use a recent Android platform-tools `fastboot` (34 or newer).
+6. **Set up your eSIM, if you use one,** while the phone still runs Android: Sailfish OS cannot add
+   or change eSIM profiles. The profile is stored in the phone's eSIM chip and stays there when
+   you flash. A SIM card needs no preparation.
+7. Use a recent Android platform-tools `fastboot` (34 or newer).
 
 ## 2. Flashing
 
@@ -123,8 +126,8 @@ partition names, flash logical partitions (`vendor_dlkm_a`) from fastbootd only,
   reset: the only way back is flashing again (section 4), which erases all data. The data key is
   protected by the code alone, without a hardware-bound key, so someone with a copy of the
   phone's storage could try short codes quickly.
-- **Mobile data, LTE and VoLTE** work only after you enable mobile data and choose the SIM
-  for data (Settings, Mobile network). Calls over VoLTE need that too.
+- **Mobile data** is off until you enable it and choose the SIM for it (Settings, Mobile
+  network). Calls and SMS work without it, over LTE on both SIM cards.
 - **Developer mode** (Settings, Developer tools) gives you a terminal and SSH.
 - **The Jolla Store** works with a Jolla account (Settings, Accounts): it installs Jolla's own
   apps, such as Notes, Calendar, Email, Documents, Media and Weather. Android App Support is not

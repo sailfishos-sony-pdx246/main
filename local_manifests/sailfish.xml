@@ -27,7 +27,7 @@
   <project path="rpm" name="droid-hal-pdx246" remote="pdx246"
            revision="40ff590cfee41fc983192c20001e34057834363f" upstream="main" sync-s="true" />
   <project path="hybris/droid-configs" name="droid-config-pdx246" remote="pdx246"
-           revision="4ca886ca4723a676ab2faaa7f01a517422e45bc0" upstream="main" sync-s="true" />
+           revision="d0087ef18e8f5adc4112673967b1985c7719f30f" upstream="main" sync-s="true" />
   <project path="hybris/droid-hal-version-pdx246" name="droid-hal-version-pdx246" remote="pdx246"
            revision="274681e627f35fcca766efb670fb01eb97c832da" upstream="main" sync-s="true" />
   <project path="hybris/mw/droid-hal-img-boot-pdx246" name="droid-hal-img-boot-pdx246" remote="pdx246"
