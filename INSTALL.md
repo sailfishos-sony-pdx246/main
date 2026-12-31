@@ -75,7 +75,7 @@ There are two ways to install it:
 **From the browser:** the [web installer](https://sailfishos-sony-pdx246.github.io/web-installer/)
 does what the steps below do (see the start of this document).
 
-1. Extract the zip (`Sailfish_OS-5.2.0.22-pdx246-<version>.zip`) and enter the directory.
+1. Extract the zip (`Sailfish_OS-5.2.0.23-pdx246-<version>.zip`) and enter the directory.
 2. Power the phone off, then hold **volume up** while plugging in the USB cable: the bootloader's
    fastboot mode. Check that `fastboot devices` lists the phone.
 3. Run:
@@ -184,9 +184,23 @@ zypper up
 Older releases need flashing again (section 4), which erases the userdata partition, Android's
 apps and data in Waydroid included.
 
-**Upgrade to a new Sailfish OS release (`version --dup`, `sfos-upgrade`, or `ssu re` and
-`zypper dup`) only once the port's release notes say that it supports that release.** An
-upgrade needs the port's repository for the new release. Without it, neither zypper nor
+### Upgrading to a new Sailfish OS release
+
+The port supports Sailfish OS 5.2.0.23. The upgrade from 5.2.0.22 needs no flashing and keeps
+your apps and data, Android's included. Back up your data all the same, and install the updates
+above first. Then connect the charger, keep the display on, and as root:
+
+```
+ssu re 5.2.0.23
+version --dup
+```
+
+This downloads about 75 MB and takes a few minutes. When it ends with "REBOOT NOW", restart the
+phone.
+
+**Upgrade only to a release that has a directory in the
+[port's repository](https://sailfish.jzab.de/repo/pdx246/)**, whichever way you upgrade
+(`version --dup`, `sfos-upgrade`, or `ssu re` and `zypper dup`). Without it, neither zypper nor
 PackageKit stops: the upgrade replaces the port's packages with other builds or removes them. A
 test run planned to remove droid-config-pdx246, droid-hal-version-pdx246 and libhybris' graphics
 libraries, to install a software renderer instead, and to downgrade the port's GPS, NFC, VoLTE

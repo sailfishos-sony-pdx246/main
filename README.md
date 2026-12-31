@@ -5,10 +5,10 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Sailfish OS for the Sony Xperia 10 VI (pdx246)
 
-A community port of Sailfish OS 5.2.0.22 to the Sony Xperia 10 VI (XQ-ES54, XQ-ES72), built
+A community port of Sailfish OS 5.2.0.23 to the Sony Xperia 10 VI (XQ-ES54, XQ-ES72), built
 with libhybris on top of the LineageOS 23.2 (Android 16) port for the same phone.
 
-**Status:** eleventh release (2026-12-12): Sailfish OS 5.2.0.22 on any LineageOS 23.2 build for
+**Status:** twelfth release (2026-12-31): Sailfish OS 5.2.0.23 on any LineageOS 23.2 build for
 pdx246 (tested with the builds of 2026-11-28, 2026-11-02 and 2026-09-24). Download the image from
 the [releases](https://github.com/sailfishos-sony-pdx246/main/releases/latest) and flash it as
 [INSTALL.md](INSTALL.md) describes, or from Chrome, Edge or Brave with the
@@ -41,14 +41,15 @@ Tested on the developer's phone (XQ-ES54):
   Android's updates and uninstalling Android apps from Settings
 - The Jolla Store with a Jolla account: Jolla's own apps, such as Notes, Calendar, Email,
   Documents, Media and Weather (Android App Support is not available for this port)
-- Updates of the port's packages from its own package repository, with `zypper up`
-  ([INSTALL.md](INSTALL.md), section 7)
+- Updates of the port's packages and upgrades to new Sailfish OS releases from the port's own
+  package repository, without flashing ([INSTALL.md](INSTALL.md), section 7)
 
 ## Known issues
 
 - Location does not work in the browser: Sailfish OS 5.2's browser does not take the positions
-  from the location service, although the GPS has a fix within seconds outdoors. As far as we can
-  tell this is in the browser, not in the port; it is being investigated.
+  from the location service, although the GPS has a fix within seconds outdoors. The problem is in
+  the browser, not in the port: Jolla's own phone
+  [has it too](https://forum.sailfishos.org/t/jp2601-location-not-working-in-openstreetmap-org-in-the-native-browser/33106).
 - Rarely, the phone's audio service fails during the start; the keypad for the security code then
   appears after about 40 seconds instead of about 13.
 - Waydroid: notifications of Android apps' running services stay in Android (a ringing alarm or
