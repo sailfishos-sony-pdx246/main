@@ -67,6 +67,13 @@ step 2), and add it on the phone as root:
 `zypper dup --dry-run` should have nothing to do. Remove the testing repository again with
 `ssu rr pdx246-testing`.
 
+For a new Sailfish OS release, give the testing repository a directory for it with the port's
+whole package set, and upgrade the phone to it. After `ssu re <release>` and `zypper ref`,
+`zypper dup --dry-run` should plan upgrades only, with no package removed or downgraded; then run
+`version --dup` and restart, as INSTALL.md section 7 describes. Publish the directory (section 4,
+step 2) as soon as this test has passed, before the image: until it exists, a phone that upgrades
+to the new release loses the port's packages.
+
 Then flash the image with `flash.sh` onto a phone running the newest LineageOS 23.2 build, as
 INSTALL.md describes (a fresh install, not a phone updated package by package), and check:
 
