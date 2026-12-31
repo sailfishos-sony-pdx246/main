@@ -10,7 +10,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 > image: the same 795 packages, Jolla's at identical versions and this port's at the same
 > commits. The port's repositories are at https://github.com/sailfishos-sony-pdx246.
 
-The port runs Sailfish OS 5.2.0.22 on top of the LineageOS 23.2 (Android 16 QPR2) port for the
+The port runs Sailfish OS 5.2.0.23 on top of the LineageOS 23.2 (Android 16 QPR2) port for the
 Xperia 10 VI (XQ-ES54, XQ-ES72; one build for both). It uses libhybris: the Android vendor
 blobs and a minimal Android system run underneath Sailfish OS.
 
@@ -51,21 +51,18 @@ of the latest release.
 
 ```sh
 git clone https://github.com/sailfishos-sony-pdx246/main.git
-git -C main checkout v5.2.0.22-20261101
+git -C main checkout v5.2.0.23-20261231
 ```
-
-The tag `v5.2.0.22-20261101` still has an `install-sdks.sh` that writes `RELEASE="5.1.0.11"`
-into `~/.hadk.env` (section 2): after running it, set `RELEASE="5.2.0.22"` in that file.
 
 Paths below: `<main>` is this checkout and `$ANDROID_ROOT` the Android tree; the SDKs see the
 host's `/` under `/parentroot`, so inside the SDK the same tree is `/parentroot$ANDROID_ROOT`.
 
 ## 2. Platform SDK (once per host)
 
-Download the Sailfish OS 5.1.0.11 SDK parts (check the published checksums). Jolla has published
-no SDK target for 5.2 (checked 2026-11-01). Sailfish OS 5.2 keeps 5.1's base libraries, so the
-5.1.0.11 tooling and target build the port's packages, and the image step takes everything else
-from the 5.2.0.22 repositories (`RELEASE` below):
+Download the Sailfish OS 5.1.0.11 SDK parts (check the published checksums). Sailfish OS 5.2
+keeps 5.1's base libraries, so the 5.1.0.11 tooling and target build the port's packages (the
+`geoclue` step adds the newer libgbinder that it needs), and the image step takes everything else
+from the 5.2.0.23 repositories (`RELEASE` below):
 
 - `https://releases.sailfishos.org/sdk/installers/latest/Jolla-latest-SailfishOS_Platform_SDK_Chroot-i486.tar.bz2`
 - `https://releases.sailfishos.org/sdk/targets/Sailfish_OS-5.1.0.11-Sailfish_SDK_Tooling-i486.tar.7z`
@@ -93,7 +90,7 @@ export VENDOR="sony"
 export DEVICE="pdx246"
 export HABUILD_DEVICE="pdx246"
 export PORT_ARCH="aarch64"
-export RELEASE="5.2.0.22"
+export RELEASE="5.2.0.23"
 export EXTRA_NAME=""
 ```
 
@@ -214,7 +211,7 @@ each package's version from `git describe --tags`; the forks carry the upstream 
 |---|---|---|---|
 | `hybris/mw/libhybris` | mer-hybris/libhybris | pdx246-0.0.5.58 (a2ae3fc; submodule 92ccb48 from libhybris-source) | getprop/setprop exit abort |
 | `hybris/mw/ofono-binder-plugin-ext-qti` | rinigus/ofono-binder-plugin-ext-qti (AIDL) | pdx246-0.1.1-aidl (e912b7c) | VoLTE ringback, conference, request fixes |
-| `hybris/mw/geoclue-providers-hybris` | mer-hybris/geoclue-providers-hybris | pdx246-0.3.1 (6ba81f2) | GNSS on AIDL V1 vendors |
+| `hybris/mw/geoclue-providers-hybris` | mer-hybris/geoclue-providers-hybris | pdx246-0.3.2 (44f88b0; 0.3.2 is the version in Sailfish OS 5.2.0.23) | GNSS on AIDL V1 vendors |
 | `hybris/mw/libncicore` | mer-hybris/libncicore | pdx246-1.2.0 (aa586b5) | NFC reader polling |
 | `hybris/mw/nfcd-binder-plugin` | mer-hybris/nfcd-binder-plugin | pdx246-1.2.1 (9be7676) | NFC core initialisation |
 | `hybris/mw/droid-bthelper` | sailfishos-sony-nagara droid-bthelper | pdx246-0.3.0 (34f77d1; needs tag `0.3.0`) | Bluetooth headset calls |
@@ -223,7 +220,7 @@ each package's version from `git describe --tags`; the forks carry the upstream 
 | `hybris/mw/waydroid-overlay-pdx246` | this port | main (8a84bf1) | Android parts that Waydroid mounts over the download channel's images: the display driver with a window per Android app (from the Nothing Phone (3a) port), its task HAL and LineageOS's platform library, built from source in a LineageOS 20 tree (the repository's README) |
 | `hybris/mw/gbinder-python` | sailfishos-chum/gbinder-python (upstream as submodule `upstream`) | pdx246-1.3.1 (f51c96d) | python3-gbinder for Waydroid; the spec parses where `sailfishos_version` is not defined, as in the Platform SDK |
 | `hybris/mw/dnsmasq-pdx246` | this port (dnsmasq 2.93 as submodule `upstream`) | main (99686b5) | dnsmasq for Waydroid's container network, not in Jolla's repositories; not `hybris/mw/dnsmasq`, which `build_packages.sh` would take for AOSP's `external/dnsmasq` |
-| `hybris/mw/pulseaudio-modules-droid` | mer-hybris/pulseaudio-modules-droid | pdx246-14.2.110 (bfe2cf3; 14.2.110 is the version in Sailfish OS 5.2.0.22) | PulseAudio crashed at every stop (with `unload_call_exit` in droid-configs) |
+| `hybris/mw/pulseaudio-modules-droid` | mer-hybris/pulseaudio-modules-droid | pdx246-14.2.110 (bfe2cf3; 14.2.110 is the version in Sailfish OS 5.2) | PulseAudio crashed at every stop (with `unload_call_exit` in droid-configs) |
 | `hybris/mw/droid-hal-img-boot-pdx246` | this port | main | boot and recovery image package |
 
 And the adaptation repositories, at the paths the HADK scripts expect:
@@ -268,7 +265,7 @@ can be resumed with the remaining steps):
 | `i` | the image, with `mic` |
 | `libhybris`, `padroid` | libhybris or pulseaudio-modules-droid alone (only when named; `mw` builds both) |
 
-The image is `$ANDROID_ROOT/SailfishOScommunity-release-5.2.0.22-pdx246/Sailfish_OS-5.2.0.22-pdx246-<version>.zip`,
+The image is `$ANDROID_ROOT/SailfishOScommunity-release-5.2.0.23-pdx246/Sailfish_OS-5.2.0.23-pdx246-<version>.zip`,
 with the `.packages` list and the kickstart next to it. `mic` can fail while
 `build_packages.sh -i` still exits 0; the script checks the log for that. The kickstart names
 the port's package repository; `build_packages.sh -i` adds `droid-local-repo` under the same

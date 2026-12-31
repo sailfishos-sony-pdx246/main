@@ -12,12 +12,12 @@ set -euo pipefail
 
 D=$(cd "${1:?usage: $0 <download dir> <android tree>}" && pwd)
 TREE_ARG=${2:?usage: $0 <download dir> <android tree>}
-# The SDK tooling and target. Jolla has published none for 5.2 (checked 2026-11-01); 5.2 keeps
-# 5.1's base libraries, so the 5.1.0.11 SDK builds the port's packages.
+# The SDK tooling and target the port's packages are built with. Sailfish OS 5.2 keeps 5.1's
+# base libraries, so packages built with the 5.1.0.11 SDK run on it.
 SDK_RELEASE=5.1.0.11
 # The Sailfish OS release the image is built for (RELEASE in ~/.hadk.env): the image step takes
 # Jolla's packages from its repositories. Keep it equal to PORT_RELEASE in build-packages-sdk.sh.
-RELEASE=5.2.0.22
+RELEASE=5.2.0.23
 export PLATFORM_SDK_ROOT=${PLATFORM_SDK_ROOT:-/srv/sailfishos}
 SDK=$PLATFORM_SDK_ROOT/sdks/sfossdk
 UBU=$PLATFORM_SDK_ROOT/sdks/ubuntu

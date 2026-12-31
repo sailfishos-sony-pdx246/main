@@ -39,7 +39,7 @@
   <project path="hybris/mw/ofono-binder-plugin-ext-qti" name="ofono-binder-plugin-ext-qti" remote="pdx246"
            revision="e912b7c759ae86693e098da6e477a878244484a8" upstream="pdx246-0.1.1-aidl" />
   <project path="hybris/mw/geoclue-providers-hybris" name="geoclue-providers-hybris" remote="pdx246"
-           revision="6ba81f2b846cb0c4bd1076a22b3ab928714a3992" upstream="pdx246-0.3.1" />
+           revision="44f88b01bc2886c9c97fd0340628c18283d5a666" upstream="pdx246-0.3.2" />
   <project path="hybris/mw/libncicore" name="libncicore" remote="pdx246"
            revision="aa586b5b8d706710940d24494d7f9a0caefe4c69" upstream="pdx246-1.2.0" />
   <project path="hybris/mw/nfcd-binder-plugin" name="nfcd-binder-plugin" remote="pdx246"

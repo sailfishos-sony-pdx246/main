@@ -20,7 +20,7 @@ source "$HOME/.hadk.env"
 # The Sailfish OS release this checkout is made for (its pins and steps). The image takes Jolla's
 # packages from RELEASE's repositories, so ~/.hadk.env must name this one. Keep it equal to
 # RELEASE in install-sdks.sh.
-PORT_RELEASE=5.2.0.22
+PORT_RELEASE=5.2.0.23
 [ "${RELEASE:-}" = "$PORT_RELEASE" ] || {
 	echo "~/.hadk.env has RELEASE=\"${RELEASE:-}\", but this checkout builds $PORT_RELEASE: fix ~/.hadk.env (BUILD.md section 2)"
 	exit 1
@@ -91,7 +91,7 @@ for step in "$@"; do
 	# the pin). Step c builds community-adaptation first, so it needs -o too.
 	c) run c $BP -o -c ;;                   # droid-config-pdx246 (hybris/droid-configs)
 	# pulseaudio-modules-droid: the port's fork, branch pdx246-14.2.110 = 14.2.110 (7ca34de, the
-	# version in Sailfish OS 5.2.0.22) plus the hw module reference fix for output streams that
+	# version in Sailfish OS 5.2) plus the hw module reference fix for output streams that
 	# fail to open (PulseAudio aborted at every stop), pinned as in sailfish.xml.
 	pa)
 		if [ ! -d hybris/mw/pulseaudio-modules-droid ]; then
@@ -109,9 +109,15 @@ for step in "$@"; do
 	        run mw-$p $BP -o --mw=$p
 	    done ;;
 	dynparts) run dynparts $BP -o --mw=https://github.com/sailfish-on-nabu/parse-android-dynparts ;;
-	# geoclue-providers-hybris: the port's branch in hybris/mw, pdx246-0.3.1 (0.3.1 plus the
-	# AIDL interface-version check); offline so build_packages does not git pull it.
-	geoclue) run geoclue $BP -o --mw=geoclue-providers-hybris --spec=rpm/geoclue-providers-hybris-binder.spec ;;
+	# geoclue-providers-hybris: the port's branch in hybris/mw, pdx246-0.3.2 (0.3.2, the version
+	# in Sailfish OS 5.2.0.23, plus the AIDL interface-version check); offline so build_packages
+	# does not git pull it. It needs libgbinder 1.1.47, newer than the 5.1.0.11 target's: the
+	# target gets the libgbinder of the release the image is built for.
+	geoclue)
+		run geoclue-libgbinder sdk-assistant -y maintain "$VENDOR-$DEVICE-$PORT_ARCH" zypper -n \
+			--plus-repo "https://releases.jolla.com/releases/$PORT_RELEASE/jolla-hw/adaptation-common/$PORT_ARCH/" \
+			in "libgbinder-devel>=1.1.47"
+		run geoclue $BP -o --mw=geoclue-providers-hybris --spec=rpm/geoclue-providers-hybris-binder.spec ;;
 	# AIDL IMS client for oFono (VoLTE, SMS over IMS): rinigus/ofono-binder-plugin-ext-qti with the
 	# port's fixes, branch pdx246-0.1.1-aidl (on tag 0.1.1+aidl, f5bbe27).
 	imsqti) run imsqti $BP -o --mw=ofono-binder-plugin-ext-qti --spec=rpm/ofono-binder-plugin-ext-qti.spec ;;
